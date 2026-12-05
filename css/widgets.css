@@ -1,0 +1,43 @@
+#wg .wg,.wgp .wg{position:relative;overflow:hidden;border-radius:26px;color:#fff;margin-bottom:14px;padding:14px 16px 12px;min-height:200px;-webkit-user-select:none;user-select:none}
+.wgp .wg{margin:0}
+.wg-arc{background:linear-gradient(160deg,var(--h1),var(--hm) 60%,var(--h2))}
+.wg-light{background:linear-gradient(180deg,#e7ede8,#d3ddd6);color:#1f2d26}
+.wg-mosque{background:linear-gradient(165deg,#4d9be6,#9fd0ff 55%,#e3f2ff);color:#0b2540}
+.wg-night{background:linear-gradient(165deg,#2b2d68,#4a4d96 70%,#5f63ad);background-image:radial-gradient(1.5px 1.5px at 18% 28%,#fffb,transparent),radial-gradient(1.5px 1.5px at 62% 16%,#fff9,transparent),radial-gradient(1px 1px at 40% 60%,#fff8,transparent),linear-gradient(165deg,#2b2d68,#4a4d96 70%,#5f63ad)}
+.wg-night::before{content:"";position:absolute;right:-34px;top:-46px;width:170px;height:170px;border-radius:50%;box-shadow:inset -22px 14px 0 0 rgba(235,235,255,.8)}
+.wg-sand{background:linear-gradient(165deg,#f0dcb0,#f6ead0 60%,#fbf3e0);color:#3a2e1f}
+.wsil{position:absolute;left:0;bottom:0;width:100%;height:62%;fill:currentColor;stroke:none;opacity:.17;pointer-events:none}
+/* sun-arc layout */
+.arcl{min-height:215px}
+.wun{position:relative;font-size:.8rem;opacity:.92;line-height:1.25}
+.wun b{display:block;font-size:.95rem;font-variant-numeric:tabular-nums}
+.wmid{position:relative;width:min(100%,330px);margin:-4px auto 0}
+.warc{display:block;width:100%}
+.warc path{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+.warc .a0{opacity:.25}.warc .a1{opacity:.7}
+.warc circle,.warc path[transform]{stroke:none}
+.wcn{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.wcn b{display:block;font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.wcn span{font-size:1.05rem;font-weight:700}
+.wrow{position:relative;display:flex;gap:2px;margin-top:8px}
+.wrow>div{flex:1;min-width:0;text-align:center;font-size:.66rem;opacity:.78}
+.wrow b{display:block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wrow .on{opacity:1;font-weight:700}.wrow .on b{text-decoration:underline;text-underline-offset:3px}
+/* two-box layout */
+.duo{min-height:205px;display:flex;flex-direction:column;justify-content:space-between}
+.wtop{position:relative;display:flex;justify-content:space-between;gap:10px}
+.wnm{font-size:1.15rem;font-weight:700}
+.wbt{font-size:2.2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.wun2{font-size:.72rem;text-align:end;opacity:.92;position:relative}
+.wun2 b{display:block;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.wbx2{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.wbx2>div{background:rgba(255,255,255,.2);border-radius:16px;padding:10px 12px}
+.wg-mosque .wbx2>div,.wg-sand .wbx2>div{background:rgba(255,255,255,.42)}
+.wbx2 small{display:block;font-size:.8rem;opacity:.95}
+.wbx2 p{margin:2px 0 0;display:flex;justify-content:space-between;gap:6px;font-weight:600;font-size:.92rem}
+.wbx2 p span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* gallery */
+#wgl{display:grid;gap:12px}
+.wgp{border:3px solid transparent;border-radius:29px;cursor:pointer;outline:none}
+.wgp.on,.wgp:focus-visible{border-color:var(--ac)}
+@media(max-width:380px){.wcn b{font-size:1.6rem}.wbt{font-size:1.9rem}.wrow>div{font-size:.6rem}}

@@ -19,6 +19,6 @@ export function watchUpdates(){
  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
   let last=Date.now();const chk=()=>{last=Date.now();try{reg.update().catch(()=>{})}catch(e){}};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>6e5)chk()}); // coming back to the app: look for a new version
-  setInterval(()=>{if(!document.hidden)chk()},18e5); // and every 30 minutes while it stays open
+  setInterval(()=>{if(!document.hidden)chk()},72e5); // and every 2 hours while it stays open
  }).catch(()=>{}));
 }

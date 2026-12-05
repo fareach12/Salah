@@ -56,7 +56,7 @@ function chk(){const now=new Date(),dk=now.toDateString();
 const adn=$('adn');
 adn.innerHTML=PR.map(n=>`<button type="button" data-n="${n}" aria-pressed="false">${n}</button>`).join('');
 const paint=()=>adn.querySelectorAll('button').forEach(b=>{const o=!!S.ad[b.dataset.n];b.classList.toggle('act',o);b.setAttribute('aria-pressed',o)});
-adn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;S.ad[n]=S.ad[n]?0:1;save();paint();
+adn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;S.ad[n]=S.ad[n]?0:1;save();paint();arm();
  if(S.ad[n])load().then(u=>{if(!u)say(NONE)})});
 $('adt').onclick=()=>play();
 $('adx').onclick=stop;
@@ -67,8 +67,8 @@ $('adf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)re
 $('adr').onclick=async()=>{try{await dbDel()}catch(x){}S.adf='';save();ready=null;stop();idle()};
 // Own timer: wakes right at the next adhan time (also while the page is in the background), so it never waits for the screen refresh.
 let tm=0;
-function arm(){clearTimeout(tm);const now=new Date();let w=3e4;
- PR.forEach(n=>{if(!S.ad[n])return;[0,1].forEach(o=>{const p=pt(addDays(cityDay(now),o),n);if(p&&p>now)w=Math.min(w,p-now)})});
- tm=setTimeout(()=>{chk();arm()},Math.max(20,w+15))}
+function arm(){clearTimeout(tm);tm=0;const now=new Date();let w=36e5,any=0;
+ PR.forEach(n=>{if(!S.ad[n])return;any=1;[0,1].forEach(o=>{const p=pt(addDays(cityDay(now),o),n);if(p&&p>now)w=Math.min(w,p-now)})});
+ if(any)tm=setTimeout(()=>{chk();arm()},Math.max(20,w+15))} // nothing switched on = no timer
 paint();idle();on('render',()=>{chk();arm()});arm();
 if(PR.some(n=>S.ad[n]))load(); // ready before the first prayer time

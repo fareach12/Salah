@@ -1,11 +1,12 @@
 // Bump VERSION on every release: old caches are deleted on activate.
-const VERSION='salah-v17';
+const VERSION='salah-v18';
 const SHELL=[
   "./css/base.css",
   "./css/home.css",
   "./css/layout.css",
   "./css/quran.css",
   "./css/theme.css",
+  "./css/widgets.css",
   "./css/tools.css",
   "./index.html",
   "./js/core/bus.js",
@@ -31,6 +32,7 @@ const SHELL=[
   "./js/features/reminders.js",
   "./js/features/settings.js",
   "./js/features/timetable.js",
+  "./js/features/widgets.js",
   "./js/main.js",
   "./manifest.json",
   "./icon-192.png",
@@ -46,13 +48,10 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSION).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));
 });
-// Cache first, refresh in the background (stale-while-revalidate); offline navigations fall back to the shell.
+// Cache first, no background re-download (saves battery and data). New versions arrive through the VERSION bump above.
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-  e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>{
-    const net=fetch(r).then(res=>{if(res.ok)caches.open(VERSION).then(c=>c.put(r,res.clone()));return res}).catch(()=>hit||(r.mode==='navigate'?caches.match('./index.html'):undefined));
-    return hit||net;
-  }));
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok)caches.open(VERSION).then(c=>c.put(r,res.clone()));return res}).catch(()=>r.mode==='navigate'?caches.match('./index.html'):undefined)));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();
