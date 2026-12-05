@@ -1,13 +1,12 @@
-import {$,addDays,pad} from '../core/dom.js';
+import {$,addDays} from '../core/dom.js';
 import {calc,cityDay,clk,eff,fmt,lab,pt,tparts,zoneTag} from '../core/prayer.js';
 import {S} from '../core/store.js';
 import {HM,hp,scanEv} from '../core/hijri.js';
 import {ld} from '../core/i18n.js';
 import {on} from '../core/bus.js';
 import {ui} from '../core/nav.js';
-import {widgetHTML,wdata} from './widgets.js';
 const put=(id,v,text)=>{const e=$(id);if(e._h!==v){e._h=v;if(text)e.textContent=v;else e.innerHTML=v}}; // only touch the DOM when something changed
-const NEED=['home','cal','tools'];
+const NEED=['home','cal'];
 let curPh='',evK='',evC=null,evA='';
 export const hot={next:0}; // time of the next prayer, read by the main loop
 const hm=ms=>Math.floor(ms/36e5)+'h '+String(Math.floor(ms%36e5/6e4)).padStart(2,'0')+'m';
@@ -64,17 +63,12 @@ function render(){
     `<div class="row${inF?' on':''}"><span>${st}</span></div>`+
     `<div class="mu">Today: ${tg.join(' · ')||'no special fast day'}${wn}</div>`)}
  }
- {const L=nextDate?Math.max(0,nextDate-now):0,left=pad(Math.floor(L/36e5))+':'+pad(Math.floor(L%36e5/6e4));
-  let cj=-1;for(let i=5;i>=0;i--)if(ds[i]&&ds[i]<=now){cj=i;break}
-  const cur=cj>=0?{n:lab(names[cj],day),t:fmt(ds[cj])}:{n:'Isha',t:fmt(pt(addDays(day,-1),'Isha'))};
-  const sq=[['Fajr',ds[0],day],['Dhuhr',ds[2],day],['Asr',ds[3],day],['Maghrib',ds[4],day],['Isha',ds[5],day],['Fajr',pt(tom,'Fajr'),tom],['Dhuhr',pt(tom,'Dhuhr'),tom]]
-   .filter(x=>x[1]&&x[1]>now).map(x=>({n:lab(x[0],x[2]),t:fmt(x[1])}));
-  let arc={f:0,day:false};
-  if(ds[0]&&ds[1]&&now>=ds[0]&&now<ds[1])arc={f:0,day:true}; // dawn: sun on the horizon
-  else if(ds[1]&&ds[4]&&now>=ds[1]&&now<ds[4])arc={f:(now-ds[1])/(ds[4]-ds[1]),day:true};
-  else if(mS&&mE)arc={f:Math.min(1,Math.max(0,(now-mS)/(mE-mS))),day:false};
-  wdata.v={cur,nx:sq[0],up:sq[1],left,arc,ci:cj<0?5:cj,six:names.map((n,i)=>({n:lab(n,day),t:fmt(ds[i])}))};
-  put('wg',widgetHTML(S.wg,wdata.v))}
+ {const pv=(ni<0?ds[5]:ds.filter((d,i)=>i!==1&&d&&d<=now).pop())||pt(addDays(day,-1),'Isha');
+  const fr=nextDate&&pv?Math.min(1,Math.max(0,(now-pv)/(nextDate-pv))):0;
+  $('rf').style.width=((1-fr)*100).toFixed(1)+'%'; // the line shrinks as the prayer gets closer
+  put('rh',nextDate?hm(Math.max(0,nextDate-now)):'',1)}
+ put('nn',lab(nextName,nextDate),1);
+ put('nt',nextDate?fmt(nextDate):'',1);
  {const zt=zoneTag();put('cp',S.city?'📍 '+S.city+(zt?' · '+zt:''):'',1)}
  {const e=eff(),h=hp(e);
   put('hj',`${h.day} ${HM[h.month-1]} ${h.year} AH`,1);

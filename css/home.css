@@ -1,9 +1,18 @@
 /* hero */
-main>.card:first-child{background:linear-gradient(160deg,var(--h1),var(--hm));color:#fff;border:0;border-radius:26px;margin-bottom:12px;padding:18px;position:relative;box-shadow:none}
+main>.card:first-child{background:linear-gradient(160deg,var(--h1),var(--hm));color:#fff;border:0;border-radius:26px 26px 0 0;margin-bottom:0;padding:18px 18px 8px;position:relative;box-shadow:none}
 main>.card:first-child::after{content:"\1F54C";position:absolute;right:12px;bottom:-6px;font-size:4.8rem;opacity:.16}
 .pill{display:inline-block;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;font-size:.85rem;margin-bottom:10px}
 .hijri{font-size:1.3rem;font-weight:700}
 .greg{color:rgba(255,255,255,.75);font-size:.9rem;margin-top:2px}
+main>.card:nth-child(2){background:linear-gradient(160deg,var(--hm),var(--h2));color:#fff;border:0;border-radius:0 0 26px 26px;padding:6px 18px 22px;position:relative}
+.next{font-size:.8rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.06em}
+.nn{font-size:1.2rem;font-weight:700;color:#fff;opacity:.95}
+.bigt{font-size:2.8rem;font-weight:800;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+/* time left: a text line and a thin progress line that shrinks as the prayer gets closer */
+.lf{display:flex;justify-content:flex-end;margin-top:10px;color:#fff;font-variant-numeric:tabular-nums}
+.lf b{font-size:1.05rem}.lf small{font-size:.75rem;color:rgba(255,255,255,.75)}
+.ln{height:6px;margin-top:6px;border-radius:999px;background:rgba(255,255,255,.2);overflow:hidden}
+.ln i{display:block;height:100%;width:100%;border-radius:999px;background:#fff}
 /* calendar-system switch (age calculator) */
 #agt{background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:4px;gap:4px;margin-top:10px}
 #agt button{border:0;background:transparent;border-radius:999px;padding:8px}

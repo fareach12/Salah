@@ -1,12 +1,11 @@
 // Bump VERSION on every release: old caches are deleted on activate.
-const VERSION='salah-v18';
+const VERSION='salah-v19';
 const SHELL=[
   "./css/base.css",
   "./css/home.css",
   "./css/layout.css",
   "./css/quran.css",
   "./css/theme.css",
-  "./css/widgets.css",
   "./css/tools.css",
   "./index.html",
   "./js/core/bus.js",
@@ -32,7 +31,6 @@ const SHELL=[
   "./js/features/reminders.js",
   "./js/features/settings.js",
   "./js/features/timetable.js",
-  "./js/features/widgets.js",
   "./js/main.js",
   "./manifest.json",
   "./icon-192.png",

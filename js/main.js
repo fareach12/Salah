@@ -6,7 +6,7 @@ import {hot} from './features/home.js';
 import {watchUpdates} from './core/update.js';
 import './core/nav.js';
 import './features/home.js';import './features/timetable.js';import './features/qibla.js';import './features/calendar.js';
-import './features/widgets.js';import './features/reminders.js';import './features/adhan.js';import './features/age.js';import './features/quran/index.js';
+import './features/reminders.js';import './features/adhan.js';import './features/age.js';import './features/quran/index.js';
 fillForm();applyLg();refresh();
 { // a refresh keeps you on the same page (tab, Quran sub-page and scroll position)
  let t='home',y=0;try{t=sessionStorage.getItem('tab')||'home';y=+sessionStorage.getItem('sy')||0}catch(e){}
