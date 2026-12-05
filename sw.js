@@ -1,5 +1,5 @@
 // Bump VERSION on every release: old caches are deleted on activate.
-const VERSION='salah-v19';
+const VERSION='salah-v20';
 const SHELL=[
   "./css/base.css",
   "./css/home.css",
