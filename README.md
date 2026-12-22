@@ -23,7 +23,7 @@ In **Settings**, pick your city or tap **Use my location**. Choose the calculati
 - Everything is calculated on your device. No account, no tracking, no data sent anywhere. Settings stay on your phone.
 
 ## For developers
-Plain HTML, CSS and JavaScript with no build step. After changing `index.html`, bump the version in `sw.js` (for example `salah-v2` to `salah-v3`) so installed copies update.
+Plain HTML, CSS and JavaScript with no build step. After changing any cached file, bump the version in `sw.js` (for example `salah-v21` to `salah-v22`) so installed copies update.
 
 ## Adhan sound
-The app does not ship with an adhan recording. Either put your own file at `audio/adhan.mp3` (it is cached for offline use), or let each person tap **Choose adhan sound** in Tools and pick a file from their phone. Only use recordings you have the right to use.
+This repository includes `audio/adhan.mp3` (cached for offline use). Before publishing, confirm you have the right to share that recording. You can replace it, or remove it and let each person tap **Choose adhan sound** in Tools and pick a file from their phone. Only use recordings you have the right to use.
