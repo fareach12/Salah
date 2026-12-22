@@ -17,7 +17,7 @@ function draw(){
  const tabs=[["home","Today"],["log","Log"],["calendar","Calendar"],["ref","Progress"],["settings","More"]];
  const f={home,log,calendar,ref,settings}[view]||home;
  root.innerHTML=`<div class="f seg" style="margin-bottom:12px">${tabs.map(([k,l])=>`<button type="button" data-v="${k}" class="${k===view?"act":""}">${l}</button>`).join("")}</div>`+`<div class="qv${anim?" in":""}">`+f()+"</div>";anim=false;if(view==="home")flash="";
- tx(root);if(view==="log")bindLog();if(view==="settings")bindSet();if(view==="calendar")bindCal();if(view==="ref")bindRef()}
+ tx(root);if(view==="log")bindLog();if(view==="settings"){qs("#q_bk").value=JSON.stringify(Q);bindSet()}if(view==="calendar")bindCal();if(view==="ref")bindRef()}
 root.addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)});
 function planInfo(st){const p=Q.set.plan;if(!p)return"";
  const used=Math.max(0,Math.round((new Date(today()+"T12:00:00")-new Date(p.start+"T12:00:00"))/864e5)),left=Math.max(1,p.days-used),R=6236-st.n,end=dAdd(p.start,p.days-1);
@@ -27,7 +27,22 @@ const tm=l=>l.at?new Date(l.at).toLocaleTimeString(undefined,{hour:"numeric",min
 const hj=d=>hp(new Date(d+"T12:00:00")),hjs=d=>{const h=hj(d);return h.day+" "+HM[h.month-1]+" "+h.year};
 const dl=d=>ld(new Date(d+"T12:00:00"),{weekday:"short",day:"numeric",month:"short"})+" · "+hjs(d);
 const editable=d=>d>=dAdd(today(),-Q.set.edit)&&d<=today();
-function entry(l,del){const ty=l.t==="mem"?"Memorizing · ":l.t==="rev"?"Revising · ":"";return`<div class="li"><span><b translate="no">${rng(l.s[0],l.s[1],l.e[0],l.e[1])}</b><br><span class="mu">${facts(l)}</span><br><span class="mu">${ty}Written at ${tm(l)}${l.note?' · “<span translate="no">'+l.note.replace(/[<>&]/g,"")+'</span>”':""}</span></span>${del?`<button class="x" type="button" data-del="${l.id}">Delete</button>`:""}</div>`}
+const attr=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function validDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+"T12:00:00");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s}
+function backupData(o){
+ if(!o||typeof o!=="object"||Array.isArray(o)||!Array.isArray(o.logs)||!o.set||typeof o.set!=="object"||Array.isArray(o.set))throw 0;
+ const s=o.set,base=s.base??0,p=s.plan??null;
+ if(!Number.isFinite(s.min)||s.min<1||typeof s.grace!=="boolean"||![3,7].includes(s.edit)||!Number.isInteger(base)||base<0||base>6236)throw 0;
+ if(p!==null&&(typeof p!=="object"||Array.isArray(p)||!Number.isInteger(p.days)||p.days<1||p.days>1000||!validDate(p.start)))throw 0;
+ const logs=o.logs.map(l=>{
+  if(!l||typeof l!=="object"||Array.isArray(l)||typeof l.id!=="string"||l.id.length>128||!validDate(l.date)||!Array.isArray(l.s)||l.s.length!==2||!Array.isArray(l.e)||l.e.length!==2)throw 0;
+  const [s1,a1]=l.s,[s2,a2]=l.e;
+  if(!Number.isInteger(s1)||s1<1||s1>C.length||!Number.isInteger(a1)||a1<1||a1>C[s1-1]||!Number.isInteger(s2)||s2<1||s2>C.length||!Number.isInteger(a2)||a2<1||a2>C[s2-1]||validate(s1,a1,s2,a2)||!Number.isSafeInteger(l.n)||l.n!==count(s1,a1,s2,a2)||!["read","mem","rev"].includes(l.t)||typeof l.note!=="string"||l.note.length>80||!Number.isSafeInteger(l.at)||l.at<0)throw 0;
+  return{id:l.id,date:l.date,s:[s1,a1],e:[s2,a2],n:l.n,t:l.t,note:l.note,at:l.at};
+ });
+ return{logs,set:{min:s.min,grace:s.grace,edit:s.edit,base,plan:p?{days:p.days,start:p.start}:null}}
+}
+function entry(l,del){const ty=l.t==="mem"?"Memorizing · ":l.t==="rev"?"Revising · ":"";return`<div class="li"><span><b translate="no">${rng(l.s[0],l.s[1],l.e[0],l.e[1])}</b><br><span class="mu">${facts(l)}</span><br><span class="mu">${ty}Written at ${tm(l)}${l.note?' · “<span translate="no">'+l.note.replace(/[<>&]/g,"")+'</span>”':""}</span></span>${del?`<button class="x" type="button" data-del="${attr(l.id)}">Delete</button>`:""}</div>`}
 function home(){
  const t=totals(),td=t[today()]||0,[s,a]=next(),n=abs(s,a),st=stats();
  const dl0=Q.logs.filter(l=>l.date===today()),pw=dl0.reduce((x,l)=>x+pgw(l),0);
@@ -100,7 +115,7 @@ function bindCal(){
 function ref(){
  const st=stats(),[s,a]=next(),cur=idx(J,abs(s,a)),f=p=>p[0]+":"+p[1],pg=p=>pageOf(abs(p[0],p[1])),bs=Q.set.base||0,p=Q.set.plan;
  const bsp=bs?fromAbs(bs):null;
- return`<div class="card"><div class="mu">Quran completed</div><div class="big">${rn(st.pct)}%</div><div class="bar"><i style="width:${st.pct}%"></i></div>
+ return`<div class="card"><div class="mu">Quran completed</div><div class="big">${rn(st.pct)}%</div><div class="bar"><i style="width:${rn(st.pct)}%"></i></div>
  <div class="mu">${st.n} of 6236 ayahs done · ${6236-st.n} left. Revising and re-reading are not counted here.</div><div class="mu" style="margin-top:6px">Best streak: ${bestStreak()} days · Current: ${streak()}</div></div>
  <details class="card" open><summary>Starting point</summary><p class="mu">Already read part of the Quran before using this app? Set where you reached. Everything before it counts as done.${bsp?" Now: up to "+pos(bsp[0],bsp[1])+".":""}</p>
  <div class="qrow"><select translate="no" id="q_bs" style="flex:2">${opts(bsp?bsp[0]:1)}</select><input id="q_ba" type="number" inputmode="numeric" min="1" placeholder="Ayah" value="${bsp?bsp[1]:""}" aria-label="Last ayah read"></div>
@@ -126,12 +141,12 @@ function settings(){const s=Q.set;
  <label for="q_ed">Days you can add or delete entries</label><select id="q_ed"><option${s.edit===3?" selected":""}>3</option><option${s.edit===7?" selected":""}>7</option></select></details>
  <details class="card" open><summary>Reminders</summary><p class="mu">Use Tools, then Reminders, to set a reading reminder, for example 10 minutes after Fajr with the label Read Quran.</p></details>
  <details class="card" open><summary>Backup</summary><p class="mu">Quran data is saved only on this phone. Copy it somewhere safe, and paste it back to restore.</p>
- <textarea translate="no" id="q_bk" aria-label="Backup data">${JSON.stringify(Q)}</textarea><br><br><div class="qrow"><button class="sec" id="q_cb" type="button">Copy backup</button><button id="q_rs" type="button">Restore from text</button></div><p id="q_er" class="err"></p></details>`}
+ <textarea translate="no" id="q_bk" aria-label="Backup data"></textarea><br><br><div class="qrow"><button class="sec" id="q_cb" type="button">Copy backup</button><button id="q_rs" type="button">Restore from text</button></div><p id="q_er" class="err"></p></details>`}
 function bindSet(){
  const sv=()=>{Q.set=Object.assign({},Q.set,{min:Math.max(1,+qs("#q_mn").value||1),grace:qs("#q_gr").value==="1",edit:+qs("#q_ed").value});qsave()};
  ["q_mn","q_gr","q_ed"].forEach(i=>qs("#"+i).addEventListener("change",sv));
  qs("#q_cb").onclick=async e=>{try{await navigator.clipboard.writeText(qs("#q_bk").value)}catch(x){qs("#q_bk").select();try{document.execCommand("copy")}catch(_){}}e.target.textContent="Copied";tx(e.target)};
- qs("#q_rs").onclick=()=>{try{const o=JSON.parse(qs("#q_bk").value);if(!Array.isArray(o.logs)||!o.set)throw 0;setQ(o);qsave();flash="Restored.";go("home")}catch(e){qs("#q_er").textContent="That text is not a valid backup.";tx(qs("#q_er"))}}}
+ qs("#q_rs").onclick=()=>{try{setQ(backupData(JSON.parse(qs("#q_bk").value)));qsave();flash="Restored.";go("home")}catch(e){qs("#q_er").textContent="That text is not a valid backup.";tx(qs("#q_er"))}}}
 let lt="";
 export function show(){if(!cal)cal=new Date(today()+"T12:00:00");flash="";anim=true;lt=today();draw()}
 const redraw=()=>{if(cal)draw()};
