@@ -1,3 +1,6 @@
-import {emit} from './bus.js';
-import {tx} from './i18n.js';
-export const refresh=()=>{emit('render');tx()};
+import { emit } from './bus.js';
+import { translate } from './i18n.js';
+export const refresh = () => {
+  emit('render');
+  translate();
+};

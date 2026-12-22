@@ -1,0 +1,92 @@
+[
+ {
+  "day": "2026-01-15",
+  "times": {
+   "Fajr": 5.237,
+   "Sunrise": 6.474,
+   "Dhuhr": 12.294,
+   "Asr": 15.606,
+   "Maghrib": 18.083,
+   "Isha": 19.246
+  },
+  "hijri": {
+   "month": 7,
+   "literal": null,
+   "day": 26,
+   "year": 1447,
+   "era": null
+  }
+ },
+ {
+  "day": "2026-03-01",
+  "times": {
+   "Fajr": 5.192,
+   "Sunrise": 6.36,
+   "Dhuhr": 12.343,
+   "Asr": 15.658,
+   "Maghrib": 18.3,
+   "Isha": 19.396
+  },
+  "hijri": {
+   "month": 9,
+   "literal": null,
+   "day": 12,
+   "year": 1447,
+   "era": null
+  }
+ },
+ {
+  "day": "2026-06-21",
+  "times": {
+   "Fajr": 4.503,
+   "Sunrise": 5.798,
+   "Dhuhr": 12.168,
+   "Asr": 15.604,
+   "Maghrib": 18.517,
+   "Isha": 19.722
+  },
+  "hijri": {
+   "month": 1,
+   "literal": null,
+   "day": 6,
+   "year": 1448,
+   "era": null
+  }
+ },
+ {
+  "day": "2026-12-31",
+  "times": {
+   "Fajr": 5.138,
+   "Sunrise": 6.392,
+   "Dhuhr": 12.186,
+   "Asr": 15.485,
+   "Maghrib": 17.95,
+   "Isha": 19.129
+  },
+  "hijri": {
+   "month": 7,
+   "literal": null,
+   "day": 22,
+   "year": 1448,
+   "era": null
+  }
+ },
+ {
+  "day": "2027-02-10",
+  "times": {
+   "Fajr": 5.278,
+   "Sunrise": 6.472,
+   "Dhuhr": 12.374,
+   "Asr": 15.708,
+   "Maghrib": 18.25,
+   "Isha": 19.369
+  },
+  "hijri": {
+   "month": 9,
+   "literal": null,
+   "day": 3,
+   "year": 1448,
+   "era": null
+  }
+ }
+]
