@@ -38,6 +38,7 @@ const SHELL = [
   './js/main.js',
   './manifest.json',
   './icon-192.png',
+  './img/mosque.png',
   './audio/adhan.mp3',
 ];
 self.addEventListener('install', (e) => {
