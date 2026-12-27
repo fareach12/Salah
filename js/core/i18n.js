@@ -90,8 +90,8 @@ const TB = [
   ['Dark', 'Mugdi', 'داكن'],
   ['City (type to search)', 'Magaalada (qor si aad u raadiso)', 'المدينة (اكتب للبحث)'],
   ['Advanced: coordinates', 'Dheeraad: isku-duwayaasha goobta', 'متقدم: الإحداثيات'],
-  ['Latitude', 'Khadka Ballac', 'خط العرض'],
-  ['Longitude', 'Khadka Dherer', 'خط الطول'],
+  ['Latitude', 'Lool', 'خط العرض'],
+  ['Longitude', 'Dhig', 'خط الطول'],
   ['Calculation method', 'Habka xisaabinta', 'طريقة الحساب'],
   ['Standard', 'Caadi', 'الجمهور'],
   ['Hanafi', 'Xanafi', 'الحنفي'],
@@ -163,7 +163,7 @@ const TB = [
     'Maanta waxay ku jirtaa joogtadaada.',
     'اليوم يُحتسب ضمن تتابعك.',
   ],
-  ['day streak', 'maalmood oo joogto ah', 'أيام متتالية'],
+  ['day streak', 'maalmood oo joogto ah', 'تتابع الأيام'],
   ['last 7 days', '7 maalmood ee ugu dambeeyay', 'آخر 7 أيام'],
   ['this month', 'bishan', 'هذا الشهر'],
   ['Quran completed', 'Qur’aanka la dhammeeyay', 'نسبة ختم القرآن'],
@@ -270,7 +270,7 @@ const TB = [
 ];
 TB.push(
   ['Until next prayer', 'Ilaa salaadda xigta', 'حتى الصلاة القادمة'],
-  ['Upcoming prayer', 'Salaadda dambe', 'الصلاة التالية'],
+  ['Upcoming prayer', 'Salaadda soo socota', 'الصلاة التالية'],
   ['Widgets', 'Widget-yada', 'الودجات'],
   [
     'Tap a widget to show it on the Home page. Widgets on the phone’s home screen need the native app.',
@@ -278,19 +278,36 @@ TB.push(
     'اضغط على ودجة لعرضها في الصفحة الرئيسية. الودجات على الشاشة الرئيسية للهاتف تتطلب التطبيق الأصلي.',
   ],
 );
+// Arabic nouns change with the number: 1, 2, 3-10, 11-99, and round hundreds.
+// Forms: [one, two, 3-10, 11-99, other]
+const AD = ['يوم واحد', 'يومان', 'أيام', 'يومًا', 'يوم'],
+  ADG = ['يوم واحد', 'يومين', 'أيام', 'يومًا', 'يوم'], // after "بعد"
+  AY = ['سنة واحدة', 'سنتان', 'سنوات', 'سنة', 'سنة'],
+  AMO = ['شهر واحد', 'شهران', 'أشهر', 'شهرًا', 'شهر'],
+  AMI = ['دقيقة واحدة', 'دقيقتين', 'دقائق', 'دقيقة', 'دقيقة'],
+  AA = ['آية واحدة', 'آيتين', 'آيات', 'آية', 'آية'];
+function arCount(n, f) {
+  const v = +n,
+    r = v % 100;
+  if (v === 1) return f[0];
+  if (v === 2) return f[1];
+  return n + ' ' + (r >= 3 && r <= 10 ? f[2] : r >= 11 ? f[3] : f[4]);
+}
 const RX = [
-  [/in (\d+) days/g, '$1 maalmood gudahood', 'بعد $1 يوم'],
-  [/· in (\d+) min/g, '· $1 daq gudahood', '· بعد $1 دقيقة'],
+  [/in (\d+) days/g, '$1 maalmood gudahood', (m, n) => 'بعد ' + arCount(n, ADG)],
+  [/in 1 day\b/g, 'in 1 day', 'بعد يوم واحد'],
+  [/· in (\d+) min/g, '· $1 daq gudahood', (m, n) => '· بعد ' + arCount(n, AMI)],
   [
     /Plan: finish by (.+?)\. (\d+) ayahs left and (\d+) days? to go, so about (\d+) ayahs a day \(around ([\d.]+) pages?\)\./g,
     'Qorshe: dhamee ka hor $1. Waxaa harsan $2 aayadood iyo $3 maalmood, sidaa darteed ku dhawaad $4 aayadood maalintii (ku dhawaad $5 bog).',
-    'الخطة: الإنهاء بحلول $1. الآيات المتبقية: $2 · الأيام المتبقية: $3 · المعدل اليومي: نحو $4 آية (الصفحات: نحو $5).',
+    (m, end, left, days, per, pages) =>
+      `الخطة: الإنهاء بحلول ${end}. الآيات المتبقية: ${left} · الأيام المتبقية: ${days} · المعدل اليومي: نحو ${arCount(per, AA)} (الصفحات: نحو ${pages}).`,
   ],
   [/About ([\d.]+) pages?\. /g, 'Ku dhawaad $1 bog. ', 'الصفحات: نحو $1. '],
   [
     /Read at least (\d+) to keep your streak\./g,
     'Akhri ugu yaraan $1 si aad u ilaaliso joogtadaada.',
-    'اقرأ $1 على الأقل للحفاظ على تتابعك.',
+    (m, n) => `اقرأ ${arCount(n, AA)} على الأقل للحفاظ على تتابعك.`,
   ],
   [
     /(\d+) of 6236 ayahs done · (\d+) left\. Revising and re-reading are not counted here\./g,
@@ -343,6 +360,12 @@ const RX = [
     'Waa la kaydiyay. Juz $1 waa dhammaaday.',
     'تم الحفظ. اكتمل الجزء $1.',
   ],
+  [/([\d.,]+) Gregorian/g, '$&', '$1 ميلادي'],
+  [/([\d.,]+) Hijri/g, '$&', '$1 هجري'],
+  [/(\d+)y (\d+)m (\d+)d/g, '$&', '$1 س $2 ش $3 ي'],
+  [/Hijri (?=\d)/g, '$&', 'هجري: '],
+  [/^(\d+)h (\d+)m$/g, '$&', '$1 س $2 د'],
+  [/^(\d+)m$/g, '$&', '$1 د'],
   [/Written at /g, 'La qoray ', 'كُتب في '],
   [/Now: up to /g, 'Hadda: ilaa ', 'الآن: حتى '],
 ];
@@ -488,15 +511,16 @@ const XX = {
   XX.ar[en] = ar;
 });
 RX.push(
-  [/(\d+) min before /g, '$1 daq ka hor ', 'قبل $1 د من '],
-  [/(\d+) min after /g, '$1 daq ka dib ', 'بعد $1 د من '],
+  [/(\d+) min before /g, '$1 daq ka hor ', (m, n) => 'قبل ' + arCount(n, AMI) + ' من '],
+  [/(\d+) min after /g, '$1 daq ka dib ', (m, n) => 'بعد ' + arCount(n, AMI) + ' من '],
   [/^At /g, 'Waqtiga ', 'عند '],
-  [/(\d+) years, (\d+) months, (\d+) days/g, '$1 sano, $2 bilood, $3 maalmood', '$1 سنة، $2 شهر، $3 يوم'],
+  [/(\d+) years, (\d+) months, (\d+) days/g, '$1 sano, $2 bilood, $3 maalmood', (m, y, mo, d) => `${arCount(y, AY)}، ${arCount(mo, AMO)}، ${arCount(d, AD)}`],
   [/^Born /g, 'Dhashay ', 'وُلد '],
-  [/(\d+) days \(Gregorian\)/g, '$1 maalmood (Miilaadi)', '$1 يوم (ميلادي)'],
-  [/(\d+) days \(Hijri\)/g, '$1 maalmood (Hijri)', '$1 يوم (هجري)'],
+  [/(\d+) days \(Gregorian\)/g, '$1 maalmood (Miilaadi)', (m, n) => arCount(n, AD) + ' (ميلادي)'],
+  [/(\d+) days \(Hijri\)/g, '$1 maalmood (Hijri)', (m, n) => arCount(n, AD) + ' (هجري)'],
   [/Birthday today!/g, 'Maanta waa dhalashadiisa!', 'عيد ميلاده اليوم!'],
-  [/^(Saved|Updated) (.+)\.$/g, 'Waa la kaydiyay: $2.', 'تم الحفظ: $2.'],
+  [/^Saved (.+)\.$/g, 'Waa la kaydiyay: $1.', 'تم الحفظ: $1.'],
+  [/^Updated (.+)\.$/g, 'Waa la cusboonaysiiyay: $1.', 'تم الحفظ: $1.'],
 );
 const LI = { so: 1, ar: 2 },
   LCs = { en: undefined, so: 'so', ar: 'ar-u-nu-latn' },
