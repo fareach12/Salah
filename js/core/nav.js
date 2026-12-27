@@ -18,5 +18,13 @@ export function showTab(t) {
 }
 $('nav').addEventListener('click', (e) => {
   const b = e.target.closest('button');
-  if (b) showTab(b.dataset.t);
+  if (b) go(b.dataset.t);
 });
+// Back button: from any tab, "back" returns to Home; from Home it leaves the app.
+function go(t) {
+  const deep = history.state && history.state.tab;
+  if (t === 'home' && deep) return history.back();
+  if (t !== 'home') history[deep ? 'replaceState' : 'pushState']({ tab: t }, '');
+  showTab(t);
+}
+addEventListener('popstate', (e) => showTab((e.state && e.state.tab) || 'home'));

@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Salah">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/base.css">
@@ -42,7 +42,8 @@
   <div class="hijri" id="hj">…</div><div class="greg" id="gr"></div>
  </div>
  <div class="card" data-tab="home">
-  <div class="next">Next prayer</div>
+  <div class="clk" id="ck"></div>
+  <div class="next" id="nl">Next prayer</div>
   <div class="nn" id="nn">—</div>
   <div class="bigt" id="nt"></div>
   <div class="lf"><span><b id="rh"></b> <small>left</small></span></div>
@@ -77,7 +78,7 @@
    <div><label>Latitude</label><input id="lat" type="number" step="any" inputmode="decimal"></div>
    <div><label>Longitude</label><input id="lng" type="number" step="any" inputmode="decimal"></div>
   </div></details>
-  <label>City (type to search)</label><select id="city" style="width:100%"></select>
+  <label>City (type to search)</label><input id="city" type="search" placeholder="🔍" aria-label="Search city" autocomplete="off"><div id="cl" class="cl" hidden></div>
   <button id="loc" type="button" style="margin-top:8px;width:100%">Use my location</button><div class="mu" id="locs"></div>
   <label>Calculation method</label>
   <select id="me" style="width:100%">
@@ -102,6 +103,13 @@
   <label>Iqama: minutes after adhan (0 = hide)</label>
   <div id="iqa"></div>
  </details>
+<details class="card" open data-tab="set"><summary>Full backup</summary>
+ <div class="mu">Settings, reminders, saved people and Quran log. A custom adhan sound is not included.</div>
+ <textarea id="bkt" aria-label="Backup data" translate="no"></textarea>
+ <div class="f"><button id="bkm" type="button">Show backup</button><button id="bkd" type="button">Download</button></div>
+ <button id="bkf" type="button">Open backup file</button><input id="bki" type="file" accept=".json,application/json" hidden>
+ <button id="bkr" type="button">Restore</button><div id="bks" class="mu"></div>
+</details>
 <details class="card" open data-tab="tools"><summary>Adhan</summary>
  <div class="mu">Plays the adhan at prayer time while the app is open or was used recently. With the app fully closed you need the native app.</div>
  <label>Play at prayer time</label>

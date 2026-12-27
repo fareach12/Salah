@@ -49,7 +49,15 @@ function render() {
     tom = addDays(day, 1);
   const nextName = ni < 0 ? 'Fajr' : names[ni],
     nextDate = ni < 0 ? prayerTime(tom, 'Fajr') : ds[ni];
-  hot.next = nextDate ? nextDate.getTime() : 0;
+  // between a prayer's adhan and its iqama, the top card shows that prayer instead of the next one
+  let cur = null;
+  ds.forEach((d, i) => {
+    const m = appSettings.iq[names[i]] || 0;
+    if (i === 1 || !m || !d || d > now) return;
+    const q = new Date(d.getTime() + m * 6e4);
+    if (now < q) cur = { name: names[i], from: d, to: q };
+  });
+  hot.next = cur ? cur.to.getTime() : nextDate ? nextDate.getTime() : 0;
   {
     const P = {
       night: ['#0c1a3c', '#13265a', '#22397a'],
@@ -192,16 +200,26 @@ function render() {
       );
     }
   }
-  {
-    const pv =
-      (ni < 0 ? ds[5] : ds.filter((d, i) => i !== 1 && d && d <= now).pop()) ||
-      prayerTime(addDays(day, -1), 'Isha');
-    const fr = nextDate && pv ? Math.min(1, Math.max(0, (now - pv) / (nextDate - pv))) : 0;
-    $('rf').style.width = ((1 - fr) * 100).toFixed(1) + '%'; // the line shrinks as the prayer gets closer
-    put('rh', nextDate ? hm(Math.max(0, nextDate - now)) : '', 1);
+  put('ck', formatTime(now), 1);
+  put('nl', cur ? 'Current prayer · Iqama at' : 'Next prayer', 1);
+  if (cur) {
+    const left = cur.to - now;
+    $('rf').style.width = ((left / (cur.to - cur.from)) * 100).toFixed(1) + '%';
+    put('rh', Math.ceil(left / 6e4) + 'm', 1);
+    put('nn', prayerLabel(cur.name, cur.from), 1);
+    put('nt', formatTime(cur.to), 1);
+  } else {
+    {
+      const pv =
+        (ni < 0 ? ds[5] : ds.filter((d, i) => i !== 1 && d && d <= now).pop()) ||
+        prayerTime(addDays(day, -1), 'Isha');
+      const fr = nextDate && pv ? Math.min(1, Math.max(0, (now - pv) / (nextDate - pv))) : 0;
+      $('rf').style.width = ((1 - fr) * 100).toFixed(1) + '%'; // the line shrinks as the prayer gets closer
+      put('rh', nextDate ? hm(Math.max(0, nextDate - now)) : '', 1);
+    }
+    put('nn', prayerLabel(nextName, nextDate), 1);
+    put('nt', nextDate ? formatTime(nextDate) : '', 1);
   }
-  put('nn', prayerLabel(nextName, nextDate), 1);
-  put('nt', nextDate ? formatTime(nextDate) : '', 1);
   {
     const zt = zoneTag();
     put('cp', appSettings.city ? '📍 ' + appSettings.city + (zt ? ' · ' + zt : '') : '', 1);
