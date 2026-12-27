@@ -2,6 +2,7 @@ import { appSettings, saveSettings } from '../core/store.js';
 import { $ } from '../core/dom.js';
 import { refresh } from '../core/render.js';
 import { CT } from '../data/cities.js';
+import { cityPicker } from './citypicker.js';
 import { cos, sin } from '../core/prayer.js';
 import { applyLanguage, translate } from '../core/i18n.js';
 import { emit } from '../core/bus.js';
@@ -30,31 +31,18 @@ function upd() {
   refresh();
 }
 ['lat', 'lng', 'me', 'as', 'fm'].forEach((i) => $(i).addEventListener('change', upd));
-$('city').innerHTML = CT.map((c) => `<option value="${c.n}">${c.n}</option>`).join('');
 function setCity(n) {
-  const el = $('city');
-  n = n || '';
-  if (n && ![...el.options].some((o) => o.value === n)) {
-    const o = document.createElement('option');
-    o.value = n;
-    o.textContent = n;
-    el.insertBefore(o, el.firstChild);
-  }
-  el.value = n;
+  $('city').value = n || '';
 }
-$('city').addEventListener('change', () => {
-  const c = CT.find((x) => x.n.toLowerCase() === $('city').value.trim().toLowerCase());
-  if (c) {
-    appSettings.city = c.n;
-    appSettings.lat = c.a;
-    appSettings.lng = c.b;
-    appSettings.tz = c.z;
-    $('city').value = c.n;
-    $('lat').value = c.a;
-    $('lng').value = c.b;
-    saveSettings();
-    refresh();
-  }
+cityPicker($('city'), $('cl'), (c) => {
+  appSettings.city = c.n;
+  appSettings.lat = c.a;
+  appSettings.lng = c.b;
+  appSettings.tz = c.z;
+  $('lat').value = c.a;
+  $('lng').value = c.b;
+  saveSettings();
+  refresh();
 });
 {
   const hav = (a, b, c, d) =>

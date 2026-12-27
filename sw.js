@@ -1,5 +1,5 @@
 // Bump VERSION on every release: old caches are deleted on activate.
-const VERSION = 'salah-v23';
+const VERSION = 'salah-v25';
 const SHELL = [
   './css/base.css',
   './css/home.css',
@@ -20,6 +20,9 @@ const SHELL = [
   './js/data/cities.js',
   './js/features/adhan.js',
   './js/features/age.js',
+  './js/features/appbackup.js',
+  './js/features/citypicker.js',
+  './js/features/setup.js',
   './js/features/calendar.js',
   './js/features/home.js',
   './js/features/qibla.js',

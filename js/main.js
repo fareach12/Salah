@@ -1,5 +1,5 @@
 import { fillForm } from './features/settings.js';
-import { applyLanguage } from './core/i18n.js';
+import { applyLanguage, translate } from './core/i18n.js';
 import { refresh } from './core/render.js';
 import { showTab } from './core/nav.js';
 import { hot } from './features/home.js';
@@ -13,6 +13,8 @@ import './features/reminders.js';
 import './features/adhan.js';
 import './features/age.js';
 import './features/quran/index.js';
+import './features/appbackup.js';
+import './features/setup.js';
 fillForm();
 applyLanguage();
 refresh();
@@ -80,3 +82,5 @@ document.addEventListener('visibilitychange', () => {
 });
 tick();
 watchUpdates();
+// translate text that a tap or typing has just drawn
+['click', 'input', 'change'].forEach((e) => addEventListener(e, () => setTimeout(translate)));
