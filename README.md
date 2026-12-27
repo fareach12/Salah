@@ -18,7 +18,7 @@ Open the site in Safari (iPhone) or Chrome (Android), then choose **Add to Home 
 In **Settings**, pick your city or tap **Use my location**. Choose the calculation method that your local mosque follows (MWL, Egyptian, Umm al-Qura, ISNA or Karachi). Use **Fine-tune minutes** to match your mosque's timetable exactly.
 
 ## Good to know
-- The Islamic day starts at Maghrib, so the Hijri date and weekday change then.
+- The Islamic day starts at Maghrib, so the Hijri date changes then. The Gregorian date and weekday change at midnight.
 - Hijri dates use Umm al-Qura. If your country sees the moon differently, use **Hijri date adjustment** (-1 / +1 day).
 - Everything is calculated on your device. No account, no tracking, no data sent anywhere. Settings stay on your phone.
 

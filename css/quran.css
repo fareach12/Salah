@@ -9,10 +9,10 @@
 .seg {
   background: var(--card);
   border: 1px solid var(--ln);
-  border-radius: 999px;
+  border-radius: 22px;
   padding: 4px;
   gap: 4px;
-  overflow-x: auto;
+  flex-wrap: wrap;
   justify-content: center;
   scrollbar-width: none;
 }
@@ -21,8 +21,7 @@
 }
 #qr .seg button {
   width: auto;
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 0 auto; /* never cut a tab name short; wrap to a second line instead */
   text-align: center;
   border: 0;
   background: transparent;
@@ -246,19 +245,16 @@
   }
 }
 
-/* Quran tab bar: centered, equal-width tabs that fit any screen */
+/* Quran tab bar: centered tabs; names are never cut off, they wrap to a second line on small phones */
 #qr .seg {
   justify-content: center;
   overflow: visible;
 }
 #qr .seg button {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 8px 2px;
+  flex: 1 0 auto;
+  padding: 8px 6px;
   text-align: center;
   font-size: 0.8rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Quran page: always one centered column (same width as Settings/Qibla), never stuck in the left grid column */

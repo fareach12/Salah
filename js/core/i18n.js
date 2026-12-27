@@ -42,8 +42,8 @@ const TB = [
     'Maanta ma soomi karto (maalmaha Ciidda)',
     'لا صيام اليوم (أيام العيد)',
   ],
-  ['Monday sunnah', 'Isniinta sunno', 'الاثنين سنة'],
-  ['Thursday sunnah', 'Khamiista sunno', 'الخميس سنة'],
+  ['Monday sunnah', 'Isniinta sunno', 'سنة الاثنين'],
+  ['Thursday sunnah', 'Khamiista sunno', 'سنة الخميس'],
   ['White days begin', 'Maalmaha Cadcad way bilaabmayaan', 'تبدأ الأيام البيض'],
   ['White day', 'Maalin Cad', 'يوم أبيض'],
   ['no special fast day', 'maalin soon gaar ah ma aha', 'لا صيام مخصوص'],
@@ -526,7 +526,22 @@ const LI = { so: 1, ar: 2 },
   LCs = { en: undefined, so: 'so', ar: 'ar-u-nu-latn' },
   SRT = {},
   CC = {};
-const formatDate = (d, o) => d.toLocaleDateString(LCs[appSettings.lg || 'en'], o); // date in the app language
+// Many phones have no Somali date names and fall back to English, so Somali dates are built here.
+const SOD = ['Axad', 'Isniin', 'Talaado', 'Arbaco', 'Khamiis', 'Jimco', 'Sabti'],
+  SOM = ['Janaayo', 'Febraayo', 'Maarso', 'Abriil', 'Maajo', 'Juun', 'Luulyo', 'Agoosto', 'Sebtembar', 'Oktoobar', 'Nofembar', 'Desembar'],
+  SODS = ['Axd', 'Isn', 'Tal', 'Arb', 'Kha', 'Jim', 'Sab'],
+  SOMS = ['Jan', 'Feb', 'Mar', 'Abr', 'Maj', 'Jun', 'Lul', 'Ago', 'Seb', 'Okt', 'Nof', 'Des'];
+function somaliDate(d, o) {
+  const out = [];
+  if (o.day) out.push(d.getDate());
+  if (o.month) out.push((o.month === 'short' ? SOMS : SOM)[d.getMonth()]);
+  if (o.year) out.push(d.getFullYear());
+  const date = out.join(' '),
+    wd = o.weekday ? (o.weekday === 'short' ? SODS : SOD)[d.getDay()] : '';
+  return wd && date ? wd + ', ' + date : wd || date;
+}
+const formatDate = (d, o) =>
+  appSettings.lg === 'so' ? somaliDate(d, o) : d.toLocaleDateString(LCs[appSettings.lg || 'en'], o); // date in the app language
 function conv(s, lg) {
   const ck = lg + '|' + s;
   return ck in CC ? CC[ck] : (CC[ck] = conv0(s, lg));

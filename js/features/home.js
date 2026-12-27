@@ -176,7 +176,7 @@ function render() {
           ? 'Suhoor ends in ' + hm(ds[0] - now)
           : inF
             ? 'Iftar in ' + hm(ds[4] - now)
-            : 'Next Suhoor ends ' + formatTime(nf);
+            : 'Next Suhoor ends <span style="white-space:nowrap">' + formatTime(nf) + '</span>';
       const tg = [];
       if (hj.month === 9) tg.push('Ramadan fast');
       if ((hj.month === 10 && hj.day === 1) || (hj.month === 12 && hj.day >= 10 && hj.day <= 13))
@@ -230,7 +230,7 @@ function render() {
     put('hj', `${h.day} ${HIJRI_MONTHS[h.month - 1]} ${h.year} AH`, 1);
     put(
       'gr',
-      formatDate(e, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+      formatDate(day, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), // Gregorian changes at midnight, Hijri (above) at Maghrib
       1,
     );
   }

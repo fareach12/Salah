@@ -15,8 +15,8 @@ main > .card:first-child::after {
   position: absolute;
   inset-inline-end: 8px;
   bottom: 0;
-  width: 108px;
-  height: 73px;
+  width: 130px;
+  height: 87px;
   z-index: -1;
   background: url('../img/mosque.png') bottom / contain no-repeat;
   opacity: 0.45;
@@ -51,7 +51,9 @@ main > .card:nth-child(2) {
 .clk {
   position: absolute;
   top: 6px;
-  inset-inline-end: 18px;
+  inset-inline-end: 8px;
+  width: 130px; /* same box as the mosque above, so the clock sits centred under it */
+  text-align: center;
   font-size: 1.05rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -122,6 +124,36 @@ main > .card:nth-child(2) {
 #agt .act {
   background: var(--ac);
   color: var(--on);
+}
+/* small phones: a smaller mosque so it stays clear of the date */
+@media (max-width: 370px) {
+  main > .card:first-child::after {
+    width: 86px;
+    height: 58px;
+  }
+  .clk {
+    width: 86px;
+  }
+}
+/* times never break onto two lines */
+:is(#times, #vol, #fs) .row span + span {
+  white-space: nowrap;
+}
+.row {
+  gap: 8px;
+}
+/* compass reading stays in the right order in Arabic */
+#qd {
+  unicode-bidi: plaintext;
+}
+/* long Somali word "Maalin" must fit in the day picker */
+#agd {
+  flex: 1.3;
+}
+/* Arabic letters must stay joined, and need a little more size */
+[dir='rtl'] .next {
+  letter-spacing: 0;
+  font-size: 0.95rem;
 }
 /* prayer rows */
 .row {
